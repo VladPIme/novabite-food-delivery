@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>NovaBite Workspace</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h1>NovaBite</h1>
+        <p class="subtitle">Food Delivery Platform</p>
+        <nav>
+          <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+          <button class="nav-btn" data-view="menu">Menu</button>
+          <button class="nav-btn" data-view="orders">Orders</button>
+          <button class="nav-btn" data-view="payment">Payment</button>
+          <button class="nav-btn admin-only hidden" data-view="admin">Admin</button>
+        </nav>
+        <div class="session">
+          <div id="sessionStatus">Not authenticated</div>
+          <button id="logoutBtn" class="ghost hidden">Logout</button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div>
+            <h2 id="pageTitle">Dashboard</h2>
+            <p id="pageDescription">Sign in and manage food delivery workflows.</p>
+          </div>
+          <div class="toolbar-row">
+            <a href="/" class="cta-btn ghost-link">Home</a>
+            <a href="/app-v2" class="cta-btn ghost-link">NovaBite v2</a>
+            <div id="userBadge" class="badge hidden"></div>
+          </div>
+        </header>
+
+        <section id="alerts"></section>
+        <section id="onboardingCard" class="card hidden">
+          <div class="toolbar">
+            <h3>Welcome to NovaBite Workspace</h3>
+            <button id="closeOnboardingBtn" class="ghost">Dismiss</button>
+          </div>
+          <p>
+            Start with <strong>Menu</strong>, add products, then create order/payment flows as
+            customer. As admin, you can inspect all orders and manage statuses.
+          </p>
+        </section>
+        <section id="statsPanel" class="stats-panel hidden">
+          <article class="stat-card stat-context" data-stat="menu">
+            <div class="stat-label">Menu Items</div>
+            <div id="statMenuCount" class="stat-value">0</div>
+          </article>
+          <article class="stat-card stat-context" data-stat="myOrders">
+            <div class="stat-label">My Orders</div>
+            <div id="statOrderCount" class="stat-value">0</div>
+          </article>
+          <article class="stat-card stat-context" data-stat="totalSpent">
+            <div class="stat-label">Total Spent</div>
+            <div id="statTotalSpent" class="stat-value">0.00</div>
+          </article>
+          <article class="stat-card stat-context admin-only hidden" data-stat="adminOrders">
+            <div class="stat-label">Admin Orders</div>
+            <div id="statAdminOrders" class="stat-value">0</div>
+          </article>
+        </section>
+
+        <section id="dashboardView" class="view active">
+          <article class="card">
+            <h3>Workspace Overview</h3>
+            <p>
+              Welcome to the NovaBite operational workspace. Use the left navigation to manage
+              catalog, orders, payments, and administrative workflows.
+            </p>
+            <div class="grid two">
+              <div class="card">
+                <h4>Customer flow</h4>
+                <p>Browse menu, build cart, place order, process payment, and track status changes.</p>
+              </div>
+              <div class="card">
+                <h4>Admin flow</h4>
+                <p>Control menu inventory, inspect all orders, and progress lifecycle states.</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section id="menuView" class="view">
+          <article class="card">
+            <div class="toolbar"><h3>Menu Catalog</h3><div class="toolbar-row"><button id="refreshMenuBtn" class="ghost">Refresh</button></div></div>
+            <div class="grid three compact-form">
+              <label>Search<input id="menuSearchInput" type="text" placeholder="Name or description" /></label>
+              <label>Category<input id="menuCategoryInput" type="text" placeholder="Any" /></label>
+              <label>Availability<select id="menuAvailabilitySelect"><option value="all">All</option><option value="true">Available</option><option value="false">Unavailable</option></select></label>
+            </div>
+            <div id="menuGrid" class="grid three"></div>
+          </article>
+          <article class="card admin-only hidden">
+            <h3>Create Menu Item (Admin)</h3>
+            <form id="createMenuForm" class="grid two compact-form">
+              <label>Name <input type="text" name="name" required /></label>
+              <label>Category <input type="text" name="category" required /></label>
+              <label class="full">Description <textarea name="description" rows="3" required></textarea></label>
+              <label>Price <input type="number" step="0.01" min="0.01" name="price" required /></label>
+              <label>Available<select name="is_available"><option value="true">true</option><option value="false">false</option></select></label>
+              <button type="submit" class="full">Create Item</button>
+            </form>
+          </article>
+        </section>
+
+        <section id="ordersView" class="view">
+          <article class="card customer-only"><h3>Cart</h3><div id="cartList"></div><div class="cart-footer"><div>Total: <span id="cartTotal">0.00</span></div><button id="placeOrderFromCartBtn">Place Order</button></div></article>
+          <article class="card customer-only">
+            <h3>Manual Order Builder</h3>
+            <form id="createOrderForm"><div id="orderItemsBuilder"></div><button type="button" id="addOrderLineBtn" class="ghost">Add line</button><button type="submit">Create Manual Order</button></form>
+          </article>
+          <article class="card admin-only hidden" id="adminOrdersGuide">
+            <h3>Orders as admin</h3>
+            <p class="muted-hint">
+              Personal <strong>My Orders</strong> and cart apply to the <strong>customer</strong> role only.
+              Use <strong>Admin</strong> for all platform orders, filters, and status updates.
+            </p>
+            <button type="button" class="ghost" id="goToAdminFromOrdersBtn">Open Admin</button>
+          </article>
+          <article class="card customer-only">
+            <div class="toolbar"><h3>My Orders</h3><div class="toolbar-row"><label class="inline">Status<select id="ordersStatusFilter"><option value="all">All</option><option>NEW</option><option>PAID</option><option>COOKING</option><option>DELIVERING</option><option>DONE</option><option>CANCELLED</option></select></label><label class="inline">Sort<select id="ordersSortSelect"><option value="id_desc">Newest</option><option value="id_asc">Oldest</option><option value="total_desc">Total desc</option><option value="total_asc">Total asc</option></select></label><label class="inline">Search<input id="ordersSearchInput" type="text" placeholder="Order id or status" /></label><button id="refreshOrdersBtn" class="ghost">Refresh</button></div></div>
+            <div id="ordersList"></div>
+            <div class="pagination-bar">
+              <button id="ordersPrevBtn" class="ghost">Prev</button>
+              <span id="ordersPageInfo">Page 1/1</span>
+              <button id="ordersNextBtn" class="ghost">Next</button>
+            </div>
+          </article>
+        </section>
+
+        <section id="paymentView" class="view">
+          <article class="card">
+            <h3>Process Payment</h3>
+            <p class="muted-hint">
+              Demo rule: one stored payment row per order. Extra payment attempts return the same record (safe retries, no duplicate insert).
+            </p>
+            <form id="paymentForm" class="grid two compact-form">
+              <label>Order ID <input type="number" name="order_id" required /></label>
+              <label>Idempotency Key <input type="text" name="idempotency_key" required /></label>
+              <label>Should Fail<select name="should_fail"><option value="false">false</option><option value="true">true</option></select></label>
+              <button type="submit">Process Payment</button>
+            </form>
+          </article>
+        </section>
+
+        <section id="adminView" class="view">
+          <article class="card"><div class="toolbar"><h3>All Orders (Admin)</h3><div class="toolbar-row"><label class="inline">Sort<select id="adminOrdersSortSelect"><option value="id_desc">Newest</option><option value="id_asc">Oldest</option><option value="total_desc">Total desc</option><option value="total_asc">Total asc</option></select></label><label class="inline">Search<input id="adminOrdersSearchInput" type="text" placeholder="Order id, status, name, email, phone, address…" /></label><button id="refreshAdminOrdersBtn" class="ghost">Refresh</button></div></div><div id="adminOrdersList"></div><div class="pagination-bar"><button id="adminOrdersPrevBtn" class="ghost">Prev</button><span id="adminOrdersPageInfo">Page 1/1</span><button id="adminOrdersNextBtn" class="ghost">Next</button></div></article>
+          <article class="card">
+            <h3>Update Order Status (Admin)</h3>
+            <form id="statusUpdateForm" class="grid two compact-form">
+              <label>Order ID <input type="number" name="order_id" required /></label>
+              <label>Status<select name="status_to"><option>PAID</option><option>COOKING</option><option>DELIVERING</option><option>DONE</option><option>CANCELLED</option></select></label>
+              <button type="submit">Update</button>
+            </form>
+          </article>
+        </section>
+      </main>
+    </div>
+    <div id="globalLoader" class="global-loader hidden">Loading...</div>
+
+    <dialog id="editMenuModal" class="modal">
+      <form id="editMenuForm" method="dialog" class="card">
+        <h3>Edit Menu Item</h3>
+        <input type="hidden" name="id" />
+        <label>Name <input type="text" name="name" required /></label>
+        <label>Description <textarea name="description" rows="3" required></textarea></label>
+        <label>Category <input type="text" name="category" required /></label>
+        <label>Price <input type="number" step="0.01" min="0.01" name="price" required /></label>
+        <label>Available<select name="is_available"><option value="true">true</option><option value="false">false</option></select></label>
+        <div class="toolbar-row"><button type="submit">Save</button><button type="button" id="cancelEditMenuBtn" class="ghost">Cancel</button></div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>

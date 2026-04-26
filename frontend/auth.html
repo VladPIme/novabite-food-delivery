@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>NovaBite Auth</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="landing-header">
+      <div class="landing-brand">NovaBite</div>
+      <nav class="landing-nav">
+        <a href="/">Home</a>
+        <a href="/workspace">Workspace</a>
+        <a href="/app-v2">NovaBite v2</a>
+      </nav>
+    </header>
+    <main class="landing">
+      <section class="card auth-hero">
+        <h1>NovaBite Access</h1>
+        <p class="subtitle">
+          Sign in or register — after login you are sent back to NovaBite v2 or workspace if the link included
+          <code>?next=</code>.
+        </p>
+        <div id="alerts"></div>
+        <div class="grid two">
+          <article class="card">
+            <h3>Sign In</h3>
+            <form id="loginForm">
+              <label>Email <input type="email" name="email" required /></label>
+              <label>Password <input type="password" name="password" required /></label>
+              <button type="submit">Login</button>
+            </form>
+            <div class="toolbar-row">
+              <button id="fillCustomerDemoBtn" type="button" class="ghost">Fill Customer Demo</button>
+              <button id="fillAdminDemoBtn" type="button" class="ghost">Fill Admin Demo</button>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Create Account</h3>
+            <form id="registerForm">
+              <label>Full Name <input type="text" name="full_name" required /></label>
+              <label>Email <input type="email" name="email" required /></label>
+              <label>Password <input type="password" name="password" minlength="8" required /></label>
+              <label>Role
+                <select name="role">
+                  <option value="customer">Customer</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </label>
+              <button type="submit">Register</button>
+            </form>
+          </article>
+        </div>
+        <div class="toolbar-row">
+          <a href="/" class="cta-btn ghost-link">Back to Home</a>
+          <a href="/workspace" class="cta-btn">Open Workspace</a>
+          <a href="/app-v2" class="cta-btn ghost-link">NovaBite v2</a>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/static/auth.js"></script>
+  </body>
+</html>

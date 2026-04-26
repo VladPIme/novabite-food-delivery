@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>NovaBite - Smart Food Delivery Platform</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="landing-header">
+      <div class="landing-brand">NovaBite</div>
+      <nav class="landing-nav">
+        <a href="/auth?next=%2Fworkspace">Sign In</a>
+        <a href="/auth?next=%2Fworkspace">Workspace</a>
+        <a href="/auth?next=%2Fapp-v2">NovaBite v2</a>
+      </nav>
+    </header>
+    <main class="landing">
+      <section class="landing-hero card">
+        <h1>NovaBite</h1>
+        <p class="subtitle">Professional food-delivery platform for customers, admins, and QA-ready backend workflows.</p>
+        <div class="hero-badges">
+          <span>FastAPI + PostgreSQL</span>
+          <span>Pytest + Allure</span>
+          <span>Docker + RabbitMQ</span>
+        </div>
+        <div class="toolbar-row">
+          <a href="/auth?next=%2Fworkspace" class="cta-btn">Get Started</a>
+          <a href="/auth?next=%2Fworkspace" class="cta-btn ghost-link">Open Workspace</a>
+          <a href="/auth?next=%2Fapp-v2" class="cta-btn ghost-link">NovaBite v2</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Why NovaBite</h2>
+        <div class="grid three">
+          <article class="metric-box">
+            <div class="metric-value">99.9%</div>
+            <div class="metric-label">API Stability Target</div>
+          </article>
+          <article class="metric-box">
+            <div class="metric-value">Role-safe</div>
+            <div class="metric-label">Customer / Admin Separation</div>
+          </article>
+          <article class="metric-box">
+            <div class="metric-value">Async-ready</div>
+            <div class="metric-label">RabbitMQ Event Processing</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="grid three">
+        <article class="card">
+          <h3>Customer Experience</h3>
+          <p>Browse menu, add items to cart, place orders, and process payments in a single clean interface.</p>
+        </article>
+        <article class="card">
+          <h3>Admin Control</h3>
+          <p>Manage menu catalog, monitor all orders, and update order lifecycle statuses with role-based access.</p>
+        </article>
+        <article class="card">
+          <h3>QA Engineering Focus</h3>
+          <p>Swagger, automated tests, integration flows, Dockerized environment, and Allure-ready reports.</p>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Product Highlights</h2>
+        <div class="grid two">
+          <ul>
+            <li>Role-based authorization (`customer`, `admin`)</li>
+            <li>Order and payment lifecycle with idempotency</li>
+            <li>RabbitMQ consumer for async order status updates</li>
+          </ul>
+          <ul>
+            <li>PostgreSQL persistence and migrations</li>
+            <li>Modern dark UI with responsive layout</li>
+            <li>Production-like backend architecture</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Delivery Timeline</h2>
+        <div class="timeline-grid">
+          <article class="timeline-step">
+            <strong>1. Discover</strong>
+            <p>Customer browses menu and selects positions with real pricing.</p>
+          </article>
+          <article class="timeline-step">
+            <strong>2. Order</strong>
+            <p>Order is created, validated, and moved through business statuses.</p>
+          </article>
+          <article class="timeline-step">
+            <strong>3. Pay</strong>
+            <p>Idempotent payment call emits event for downstream processing.</p>
+          </article>
+          <article class="timeline-step">
+            <strong>4. Track</strong>
+            <p>Admin and customer monitor lifecycle in workspace tables.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card cta-strip">
+        <div>
+          <h2>Ready to Demo</h2>
+          <p>Sign in with demo users and run a full end-to-end order to payment flow.</p>
+        </div>
+        <div class="toolbar-row">
+          <a href="/auth?next=%2Fworkspace" class="cta-btn">Start Demo</a>
+          <a href="/auth?next=%2Fworkspace" class="cta-btn ghost-link">View Dashboard</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Architecture Snapshot</h2>
+        <div class="grid two">
+          <div>
+            <h4>Application Layer</h4>
+            <p>FastAPI backend with role-based API access and separate operational workspace.</p>
+          </div>
+          <div>
+            <h4>Quality Layer</h4>
+            <p>Automated tests, Dockerized environment, and reproducible integration checks.</p>
+          </div>
+          <div>
+            <h4>Data Layer</h4>
+            <p>PostgreSQL + SQLAlchemy + migrations for predictable schema evolution.</p>
+          </div>
+          <div>
+            <h4>Event Layer</h4>
+            <p>RabbitMQ consumer updates order status asynchronously after payment events.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="landing-footer">NovaBite Platform · Backend + QA Automation Portfolio</footer>
+  </body>
+</html>

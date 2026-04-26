@@ -1,0 +1,6 @@
+api
+apps
+consumers
+core
+db
+services

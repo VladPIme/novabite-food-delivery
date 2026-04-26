@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      try {
+        var k = "fd_v2_theme";
+        var t = localStorage.getItem(k);
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="NovaBite delivers chef-crafted meals across the city. Order online, pay securely, and track delivery in real time."
+    />
+    <meta name="theme-color" content="#faf8f5" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23faf8f5'/%3E%3Cpath fill='%23c45c3e' d='M8 22c0-6 4-10 8-12 4 2 8 6 8 12H8z'/%3E%3C/svg%3E"
+    />
+    <title>NovaBite — Food delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/v2.css" />
+  </head>
+  <body class="nb-v2">
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient__mesh"></div>
+      <div class="ambient__wash"></div>
+    </div>
+
+    <header class="v2-header">
+      <div class="v2-header__left">
+        <a href="/" class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__text">NovaBite</span>
+        </a>
+        <p class="brand__tagline">Restaurant-quality delivery</p>
+      </div>
+      <nav class="v2-nav" aria-label="Main">
+        <button type="button" class="tab active" data-tab="home">Home</button>
+        <button type="button" class="tab" data-tab="catalog">Menu</button>
+        <button type="button" class="tab" data-tab="checkout">Cart</button>
+        <button type="button" class="tab tab--customer-only" data-tab="orders">Orders</button>
+        <button type="button" class="tab admin-only hidden" data-tab="admin">Admin</button>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="btn btn--ghost btn--sm theme-toggle" aria-label="Switch to dark theme">🌙</button>
+        <button type="button" id="profileOpenBtn" class="profile-trigger" aria-haspopup="dialog" aria-expanded="false" title="Account">
+          <span id="acctInitialsNav" class="profile-trigger__initials">—</span>
+        </button>
+        <button type="button" id="logoutBtn" class="btn btn--ghost btn--sm">Sign out</button>
+      </div>
+    </header>
+
+    <main class="v2-main">
+      <section id="homeTab" class="home-stack panel active">
+        <section class="hero landing-hero">
+          <div class="landing-hero__content">
+            <p class="eyebrow">
+              <span class="eyebrow__dot"></span>
+              Open today · Citywide delivery
+            </p>
+            <h1 class="display">
+              Fine food,
+              <span class="display__accent">brought home</span>
+            </h1>
+            <p class="lead">
+              NovaBite partners with kitchens you trust. Browse the menu, build your cart, pay securely,
+              and follow your order from the pass to your door.
+            </p>
+            <div class="hero__cta-row">
+              <button type="button" class="btn btn--primary btn--lg hero__scroll" data-tab-jump="catalog">Browse menu</button>
+              <button type="button" class="btn btn--ghost btn--lg" data-tab-jump="home" data-scroll-target="#service-info">Service &amp; fees</button>
+            </div>
+            <ul class="hero-stats" aria-label="Service highlights">
+              <li class="hero-stats__item">
+                <span class="hero-stats__value">30–45</span>
+                <span class="hero-stats__label">Typical delivery window (min)</span>
+              </li>
+              <li class="hero-stats__item">
+                <span class="hero-stats__value">100%</span>
+                <span class="hero-stats__label">Tracked orders &amp; secure checkout</span>
+              </li>
+              <li class="hero-stats__item">
+                <span class="hero-stats__value">7</span>
+                <span class="hero-stats__label">Days a week customer care</span>
+              </li>
+            </ul>
+          </div>
+          <div class="landing-hero__visual hero-mosaic" aria-hidden="true">
+            <figure class="hero-mosaic__cell hero-mosaic__cell--1">
+              <img
+                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&amp;fit=crop&amp;w=600&amp;q=75"
+                alt=""
+                width="600"
+                height="400"
+                loading="lazy"
+              />
+              <figcaption class="hero-mosaic__cap">Wood-fired</figcaption>
+            </figure>
+            <figure class="hero-mosaic__cell hero-mosaic__cell--2">
+              <img
+                src="https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&amp;fit=crop&amp;w=600&amp;q=75"
+                alt=""
+                width="600"
+                height="400"
+                loading="lazy"
+              />
+              <figcaption class="hero-mosaic__cap">Fresh bowls</figcaption>
+            </figure>
+            <figure class="hero-mosaic__cell hero-mosaic__cell--3">
+              <img
+                src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&amp;fit=crop&amp;w=600&amp;q=75"
+                alt=""
+                width="600"
+                height="400"
+                loading="lazy"
+              />
+              <figcaption class="hero-mosaic__cap">Sweet finish</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="service-strip panel-glass" id="service-info" aria-labelledby="serviceStripTitle">
+          <h2 id="serviceStripTitle" class="visually-hidden">How delivery works</h2>
+          <div class="service-grid">
+            <article class="service-card">
+              <span class="service-card__step">1</span>
+              <h3 class="service-card__title">You order online</h3>
+              <p class="service-card__text">
+                Build your meal from our live menu, choose quantities, and place your order in one checkout. You will
+                receive a confirmation by email.
+              </p>
+            </article>
+            <article class="service-card">
+              <span class="service-card__step">2</span>
+              <h3 class="service-card__title">Kitchen prepares fresh</h3>
+              <p class="service-card__text">
+                Partner restaurants prepare your dishes to order. Status updates move from new to paid, kitchen,
+                courier, and delivered.
+              </p>
+            </article>
+            <article class="service-card">
+              <span class="service-card__step">3</span>
+              <h3 class="service-card__title">Courier brings it home</h3>
+              <p class="service-card__text">
+                Insulated bags and contactless drop-off where available. Typical arrival is 30–45 minutes depending on
+                distance and traffic.
+              </p>
+            </article>
+          </div>
+          <div class="service-meta">
+            <div class="service-meta__block">
+              <h3 class="service-meta__heading">Coverage</h3>
+              <p>
+                Metro core and inner suburbs within ~8 km of the city center. Outlying areas may show longer estimates
+                at checkout.
+              </p>
+            </div>
+            <div class="service-meta__block">
+              <h3 class="service-meta__heading">Fees &amp; minimums</h3>
+              <p>
+                Delivery from <strong>$2.99</strong> on orders over <strong>$25</strong>. Orders below the minimum may
+                include a small basket fee. All prices shown in USD before tax where applicable.
+              </p>
+            </div>
+          </div>
+          <ul class="trust-pills" aria-label="Service promises">
+            <li class="trust-pills__item">PCI-aligned card payments</li>
+            <li class="trust-pills__item">Insulated delivery bags</li>
+            <li class="trust-pills__item">Live order status</li>
+            <li class="trust-pills__item">7-day guest care line</li>
+          </ul>
+        </section>
+
+        <section class="about-block panel-glass" id="about-us" aria-labelledby="aboutTitle">
+          <h2 id="aboutTitle" class="section-title">About NovaBite</h2>
+          <p class="section-lead">
+            We are a delivery-first brand built around real restaurants — not dark kitchens with mystery ingredients.
+            Our job is to make great food feel effortless: simple ordering, honest timing, and support when you need it.
+          </p>
+          <div class="priorities-grid">
+            <article class="priority-card">
+              <h3>Quality first</h3>
+              <p>Menus curated for freshness; dishes travel in packaging that keeps temperature and texture in mind.</p>
+            </article>
+            <article class="priority-card">
+              <h3>Transparent timing</h3>
+              <p>Live statuses from kitchen to courier. If we run late, you see it — no silent holds.</p>
+            </article>
+            <article class="priority-card">
+              <h3>People, not tickets</h3>
+              <p>Real humans on care chat and phone. Your profile phone and address help couriers and support reach you fast.</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section id="alerts" class="toast-stack"></section>
+
+      <section id="catalogTab" class="panel panel-glass">
+        <header class="panel-head">
+          <div>
+            <h2 class="panel-title">Menu</h2>
+            <p class="panel-sub">Search by dish or filter by category. Availability updates in real time.</p>
+          </div>
+          <div class="filters">
+            <div class="field field--search">
+              <span class="field__icon" aria-hidden="true">⌕</span>
+              <input id="searchInput" type="search" placeholder="Search dishes, ingredients…" autocomplete="off" />
+            </div>
+            <div class="field">
+              <select id="categorySelect" class="select-glow" aria-label="Category">
+                <option value="all">All categories</option>
+              </select>
+            </div>
+            <button type="button" id="refreshMenuBtn" class="btn btn--ghost">Refresh</button>
+          </div>
+        </header>
+        <div id="menuGrid" class="menu-grid"></div>
+      </section>
+
+      <section id="checkoutTab" class="panel panel-glass">
+        <header class="panel-head panel-head--stack">
+          <h2 class="panel-title">Your cart</h2>
+        </header>
+        <div id="cartList" class="cart-list"></div>
+        <div class="checkout-bar">
+          <div class="checkout-bar__total">
+            <span class="checkout-bar__label">Total</span>
+            <span class="checkout-bar__amount">$<strong id="cartTotal">0.00</strong></span>
+          </div>
+          <button type="button" id="placeOrderBtn" class="btn btn--primary btn--lg">Place order</button>
+        </div>
+      </section>
+
+      <section id="ordersTab" class="panel panel-glass">
+        <header class="panel-head">
+          <div>
+            <h2 class="panel-title">My orders</h2>
+            <p class="panel-sub">Pay while an order is <strong>New</strong>, then track kitchen and courier updates here.</p>
+          </div>
+          <button type="button" id="refreshOrdersBtn" class="btn btn--ghost">Refresh</button>
+        </header>
+        <div id="ordersList" class="order-grid"></div>
+      </section>
+
+      <section id="adminTab" class="panel panel-glass admin-only hidden">
+        <header class="panel-head panel-head--stack">
+          <div>
+            <h2 class="panel-title">Admin console</h2>
+            <p class="panel-sub">
+              Manage the menu and every customer order. Cards show <strong>name, email, phone, delivery address</strong>
+              (from each user’s profile), and account ID. Use quick status buttons or the form for precise transitions.
+            </p>
+          </div>
+        </header>
+        <div class="admin-split">
+          <article class="admin-card">
+            <div class="panel-head">
+              <h3 class="panel-title panel-title--sm">Menu management</h3>
+              <button type="button" id="refreshAdminMenuBtn" class="btn btn--ghost btn--sm">Reload</button>
+            </div>
+            <form id="createMenuForm" class="admin-form">
+              <label>Name <input type="text" name="name" required /></label>
+              <label>Category <input type="text" name="category" required /></label>
+              <label class="full">Description <textarea name="description" rows="2" required></textarea></label>
+              <label>Price <input type="number" step="0.01" min="0.01" name="price" required /></label>
+              <label class="full photo-field">
+                <span class="photo-field__label">Photo (JPEG, PNG or WebP, max 2 MB)</span>
+                <input type="file" id="createMenuPhoto" name="menu_photo" accept="image/jpeg,image/png,image/webp" />
+                <input type="hidden" name="image_url" id="createMenuImageUrl" value="" />
+                <div id="createMenuPhotoPreview" class="photo-preview hidden" aria-live="polite"></div>
+              </label>
+              <label>Available
+                <select name="is_available">
+                  <option value="true">Yes</option>
+                  <option value="false">No</option>
+                </select>
+              </label>
+              <button type="submit" class="btn btn--primary full">Create dish</button>
+            </form>
+            <div id="adminMenuList" class="admin-menu-list"></div>
+          </article>
+          <article class="admin-card">
+            <div class="panel-head">
+              <h3 class="panel-title panel-title--sm">All orders</h3>
+              <button type="button" id="refreshAdminBtn" class="btn btn--ghost btn--sm">Reload</button>
+            </div>
+            <p class="admin-hint">
+              Customer identity comes from <code>GET /api/orders/all</code>. Quick buttons only offer valid next statuses.
+            </p>
+            <form id="adminStatusForm" class="admin-form inline-status">
+              <label>Order ID <input type="number" name="order_id" required min="1" placeholder="e.g. 12" /></label>
+              <label>Status
+                <select name="status_to">
+                  <option>NEW</option>
+                  <option>PAID</option>
+                  <option>COOKING</option>
+                  <option>DELIVERING</option>
+                  <option>DONE</option>
+                  <option>CANCELLED</option>
+                </select>
+              </label>
+              <button type="submit" class="btn btn--secondary">Update</button>
+            </form>
+            <div id="adminOrdersList" class="order-grid"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div>
+          <strong class="site-footer__brand">NovaBite</strong>
+          <p class="site-footer__copy">
+            Premium food delivery. Times are estimates and may change with traffic, weather, and kitchen volume.
+          </p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <span class="site-footer__label">Hours</span>
+            <p>Daily 10:00 — 23:00 local</p>
+          </div>
+          <div>
+            <span class="site-footer__label">Support</span>
+            <p><a href="mailto:care@novabite.com">care@novabite.com</a></p>
+            <p class="site-footer__fine">Avg. reply under 2 business hours</p>
+          </div>
+          <div>
+            <span class="site-footer__label">Orders</span>
+            <p class="site-footer__fine">Minimum basket $15 · USD pricing</p>
+          </div>
+          <div>
+            <span class="site-footer__label">Legal</span>
+            <p><a href="#">Privacy</a> · <a href="#">Terms</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="profileDialog" class="v2-modal profile-dialog">
+      <div class="modal-card profile-dialog__card profile-dialog__card--wide" role="document">
+        <button type="button" class="modal-close btn btn--ghost btn--sm" id="profileCloseBtn" aria-label="Close">✕</button>
+        <div class="profile-dialog__head">
+          <div class="account-avatar account-avatar--lg" id="acctInitialsDialog" aria-hidden="true">—</div>
+          <div>
+            <h2 class="modal-title modal-title--sm">Your account</h2>
+            <p class="muted profile-dialog__hint">Delivery contact is used by couriers and support only.</p>
+          </div>
+        </div>
+        <dl class="account-dl account-dl--compact">
+          <div class="account-dl__row">
+            <dt>Full name</dt>
+            <dd id="acctFullName">—</dd>
+          </div>
+          <div class="account-dl__row">
+            <dt>Email</dt>
+            <dd id="acctEmail">—</dd>
+          </div>
+          <div class="account-dl__row">
+            <dt>Account ID</dt>
+            <dd><code id="acctUserId" class="mono">—</code></dd>
+          </div>
+          <div class="account-dl__row">
+            <dt>Role</dt>
+            <dd id="acctRoleLabel">—</dd>
+          </div>
+        </dl>
+        <div class="profile-form">
+          <label class="full">Phone for courier &amp; support
+            <input type="tel" id="profilePhone" name="phone" autocomplete="tel" placeholder="+1 555 000 0000" maxlength="40" />
+          </label>
+          <label class="full">Delivery address
+            <textarea id="profileAddress" name="delivery_address" rows="3" maxlength="500" placeholder="Street, unit, city, buzzer code…"></textarea>
+          </label>
+        </div>
+        <div class="profile-dialog__actions">
+          <button type="button" id="profileSaveBtn" class="btn btn--primary">Save contact</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="itemModal" class="v2-modal">
+      <article class="modal-card">
+        <button type="button" class="modal-close btn btn--ghost btn--sm" id="closeItemModalBtn" aria-label="Close">✕</button>
+        <div class="modal-media">
+          <img id="modalImage" alt="" />
+          <div class="modal-media__shine"></div>
+        </div>
+        <div class="modal-body">
+          <div class="badge-row" id="modalBadges"></div>
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <p id="modalDescription" class="muted"></p>
+          <div class="modal-meta">
+            <span id="modalCategory" class="chip chip--soft"></span>
+            <span id="modalPrice" class="chip chip--price"></span>
+            <span id="modalPrep" class="chip chip--soft"></span>
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="modalAddBtn" class="btn btn--primary btn--lg btn--wide">Add to cart</button>
+          </div>
+        </div>
+      </article>
+    </dialog>
+
+    <dialog id="editMenuModal" class="v2-modal">
+      <form id="editMenuForm" class="modal-card form-modal">
+        <button type="button" class="modal-close btn btn--ghost btn--sm" id="cancelEditMenuBtn" aria-label="Close">✕</button>
+        <h3 class="modal-title modal-title--sm">Edit dish</h3>
+        <input type="hidden" name="menu_item_id" />
+        <label>Name <input type="text" name="name" required /></label>
+        <label>Description <textarea name="description" rows="2" required></textarea></label>
+        <label>Category <input type="text" name="category" required /></label>
+        <label>Price <input type="number" step="0.01" min="0.01" name="price" required /></label>
+        <label class="full photo-field">
+          <span class="photo-field__label">Replace photo (optional)</span>
+          <input type="file" id="editMenuPhoto" name="menu_photo" accept="image/jpeg,image/png,image/webp" />
+          <input type="hidden" name="image_url" id="editMenuImageUrl" value="" />
+          <div id="editMenuPhotoPreview" class="photo-preview" aria-live="polite"></div>
+        </label>
+        <label>Available
+          <select name="is_available">
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn--primary">Save changes</button>
+      </form>
+    </dialog>
+
+    <div id="globalLoader" class="loader hidden" role="status" aria-live="polite">
+      <span class="loader__dot"></span>
+      <span class="loader__dot"></span>
+      <span class="loader__dot"></span>
+      <span class="loader__text">Please wait</span>
+    </div>
+    <script type="module" src="/static/v2.js"></script>
+  </body>
+</html>
