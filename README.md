@@ -79,10 +79,6 @@ Now includes a full-featured frontend dashboard for customer and admin workflows
 ## Recent improvements
 
 - Fixed `405 Method Not Allowed` edge-cases for profile save and menu image upload (with compatible API routes/methods).
-- Unified product naming across frontend to `NovaBite v2`.
-- Enriched admin order visibility with customer phone and delivery address fields.
-- Improved admin UX with internal scrolling for large `All orders` lists.
-- Added focused smoke documentation for quick release validation.
 
 ## Frontend demo flow
 
